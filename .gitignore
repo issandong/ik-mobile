@@ -39,3 +39,15 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+#  SQLite local (chaque device a sa propre DB)
+*.db
+*.db-shm
+*.db-wal
+ik_database.db
+
+#  Logs généraux
+*.log
+
+#  Config éditeurs (optionnel)
+.vscode/
+.idea/

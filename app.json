@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "ik-app",
+    "name": "IK - Suivi Kilométrique",
     "slug": "ik-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/mon-logo-ik.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
@@ -13,18 +13,81 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "fr.isium.ik",
+      "infoPlist": {
+        "NSUserNotificationAlertStyle": "alert",
+        "UIBackgroundModes": ["location", "fetch"],
+        "NSLocationWhenInUseUsageDescription": "IK utilise votre position pour calculer la distance de vos trajets professionnels.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "IK suit vos trajets même écran verrouillé pour un calcul précis du kilométrage, sans vider votre batterie.",
+        "NSLocationAlwaysUsageDescription": "IK a besoin d'accéder à votre position en arrière-plan pour suivre vos trajets professionnels.",
+        "NSMotionUsageDescription": "IK détecte vos déplacements pour vous proposer de démarrer un trajet automatiquement.",
+        "NSBluetoothAlwaysUsageDescription": "IK se connecte à vos balises Bluetooth pour identifier automatiquement votre véhicule."
+      },
+      "config": {
+        "googleMapsApiKey": "AIzaSyBacbnDkcBH4wpl_HrfzMc0BjNG1ZP-guc"
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/mon-logo-ik.png",
+        "backgroundColor": "#2d8a45"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "fr.isium.ik",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "POST_NOTIFICATIONS",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBacbnDkcBH4wpl_HrfzMc0BjNG1ZP-guc"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Autoriser IK à utiliser votre position pour le suivi des trajets, même lorsque l'écran est éteint.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isIosBackgroundLocationEnabled": true,
+          "androidForegroundServiceOptions": {
+            "notificationTitle": "🚗 IK - Trajet en cours",
+            "notificationBody": "Suivi GPS actif",
+            "notificationColor": "#2d8a45"
+          }
+        }
+      ],
+      "expo-task-manager",
+      "react-native-ble-plx",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2d8a45",
+          "androidMode": "default",
+          "androidCollapsedTitle": "IK - Suivi Kilométrique"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c10a345d-d86e-45ed-b33a-73bc8fab8380"
+      }
     }
   }
 }
